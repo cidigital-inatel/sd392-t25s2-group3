@@ -53,3 +53,10 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# Arquivos gerados pelo Vivado e pelo XSim
+/work/
+/report/code_coverage/
+/vivado*.jou
+/vivado*.log
+/dfx_runtime.txt
