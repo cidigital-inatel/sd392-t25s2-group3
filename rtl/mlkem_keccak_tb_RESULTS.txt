@@ -1,0 +1,31 @@
+# ============================================================================
+# Relatorio Conciso de Verificacao - Motor Keccak (ML-KEM / NIST FIPS 203)
+# Top Module : mlkem_keccak_tb
+# Modo XSim  : no-gui
+# Data/Hora  : 2026-12-16 21:37:30
+# ============================================================================
+
+====================================================================================
+ INICIO DA SIMULACAO: mlkem_keccak_engine (Rastreavel a NIST FIPS 203 / FIPS 202)
+ Clock: 100 MHz (Periodo = 10 ns) | Barramento: 64 bits
+====================================================================================
+[INFO | Ciclo 0003 | 35.0 ns | posedge clk_i] Reset liberado. ready_o=1 busy_o=0 error_o=0
+[PASS]   T1_INIT_CTRL |        FIPS 203 Sec.4.1 Init | Ciclos: 0003->0007 (  4 cyc, posedge clk_i) | ready_o=1 busy_o=0 error_o=0
+[PASS]    T2a_H_EMPTY |       FIPS 203 Sec.4.1 H("") | Ciclos: 0007->0048 ( 41 cyc, posedge clk_i) | in=0B out=32B | digest=a7ffc6f8bf1ed766...82d80a4b80f8434a
+[PASS]      T2b_H_32B |   FIPS 203 Sec.6.1 H(ek_32B) | Ciclos: 0048->0100 ( 52 cyc, posedge clk_i) | in=32B out=32B | digest=1e7a1d6ac241cbe3...d11f7be77d9f602e
+[PASS] T2c_H_MULTIBLK | FIPS 203 Sec.7.3 H(ek_multi) | Ciclos: 0100->0208 (108 cyc, posedge clk_i) | in=147B out=32B | digest=c997bb9d3790c681...fb40f929f2c10652
+[PASS]    T3a_G_EMPTY |       FIPS 203 Sec.4.1 G("") | Ciclos: 0208->0253 ( 45 cyc, posedge clk_i) | in=0B out=64B | digest=a69f73cca23a9ac5...01758586281dcd26
+[PASS]   T3b_G_DK_33B |      FIPS 203 Alg.13 G(d||k) | Ciclos: 0253->0311 ( 58 cyc, posedge clk_i) | in=33B out=64B | digest=781b18b7055f02a6...6fd71d7271f1f6b3
+[PASS] T3c_G_MULTIBLK |      FIPS 203 Alg.17 G(m||H) | Ciclos: 0311->0407 ( 96 cyc, posedge clk_i) | in=80B out=64B | digest=ba05bfa33e74778c...352950460e47ec7e
+[PASS]  T4a_XOF_EMPTY |     FIPS 203 Sec.4.1 XOF("") | Ciclos: 0407->0450 ( 43 cyc, posedge clk_i) | in=0B out=32B | digest=7f9c2ba4e88f827d...eb1a6eacfa66ef26
+[PASS]    T4b_XOF_34B |     FIPS 203 Alg.7 SampleNTT | Ciclos: 0450->0521 ( 71 cyc, posedge clk_i) | in=34B out=168B | digest=f62d063399e92164...03fa2d68a0a42644
+[PASS]  T4c_XOF_MULTI |   FIPS 203 Sec.4.1 XOF_multi | Ciclos: 0521->0660 (139 cyc, posedge clk_i) | in=176B out=168B | digest=60f46ecbdb714521...b343a39501f128f0
+[PASS]    T5a_J_EMPTY | FIPS 203 Sec.4.1 SHAKE256("") | Ciclos: 0660->0707 ( 47 cyc, posedge clk_i) | in=0B out=64B | digest=46b9dd2b0ba88d13...40292eacb3b7c4be
+[PASS]  T5b_PRF3_192B |  FIPS 203 Sec.4.1 PRF_3(s,b) | Ciclos: 0707->0819 (112 cyc, posedge clk_i) | in=33B out=192B | digest=ab16b76aa6590bef...28ddb07fa02f04a2
+[PASS]     T5c_J_150B |      FIPS 203 Alg.18 J(z||c) | Ciclos: 0819->0927 (108 cyc, posedge clk_i) | in=150B out=32B | digest=1a0c8513442d917b...744c838536ee406c
+[PASS]    T6a_ZEROIZE |     FIPS 203 Sec.3.3 Zeroize | Ciclos: 0927->0985 ( 58 cyc, posedge clk_i) | estado_limpo=1 digest=a7ffc6f8bf1ed766...82d80a4b80f8434a
+[PASS]  T6b_CMD_QUEUE |       Controle Fila Pendente | Ciclos: 0985->1014 ( 29 cyc, posedge clk_i) | overflow_error_o=1 ready_o=1
+====================================================================================
+ RESUMO FINAL: 15/15 testes passaram | Falhas: 0 | Ciclos totais: 1014 (10145.0 ns)
+ STATUS GERAL: [PASS] Todas as primitivas Keccak FIPS 203 validadas!
+====================================================================================
